@@ -996,9 +996,25 @@ footer .svc span{color:#c9d5ee;font-size:12.5px}
 </div>
 <div class="backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="mBody"></div></div>
 
+<script id="pwData" type="application/json"><?!= data ?></script>
 <script>
-const D = <?!= data ?>;
+// Price data. When the page is served by Apps Script, the block above already holds it.
+// Anywhere else (e.g. Vercel), it is loaded from the Apps Script web app below.
+const DATA_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
 (function(){
+  let d = null;
+  try { d = JSON.parse(document.getElementById('pwData').textContent); } catch (e) {}
+  if (d) { startApp(d); return; }
+  fetch(DATA_URL + '?format=json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => { if (!data) throw new Error('No data file found'); startApp(data); })
+    .catch(err => {
+      console.error('Could not load price data:', err);
+      const el = document.getElementById('asof');
+      if (el) el.innerHTML = '<span class="cnt">Prices could not be loaded right now. Please check your connection and reload the page.</span>';
+    });
+})();
+function startApp(D){
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1755,7 +1771,7 @@ function priceActLine(p){ if(p.g==='Noche Buena') return '<p class="small muted"
 // Open every outside link in a new tab (required inside Apps Script, which runs the page in a frame)
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href'); if(/^(https?:|mailto:|tel:)/i.test(h)){ a.target='_blank'; a.rel='noopener'; }},true);
 
-})();
+}
 </script>
 </body>
 </html>
