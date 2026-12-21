@@ -999,13 +999,14 @@ footer .svc span{color:#c9d5ee;font-size:12.5px}
 <script id="pwData" type="application/json"><?!= data ?></script>
 <script>
 // Price data. When the page is served by Apps Script, the block above already holds it.
-// Anywhere else (e.g. Vercel), it is loaded from the Apps Script web app below.
-const DATA_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+// Anywhere else (e.g. Vercel), it is loaded from data.json next to this page.
+// To publish a new week on Vercel: replace data.json with the new data file and push.
+const DATA_URL = 'data.json';
 (function(){
   let d = null;
   try { d = JSON.parse(document.getElementById('pwData').textContent); } catch (e) {}
   if (d) { startApp(d); return; }
-  fetch(DATA_URL + '?format=json')
+  fetch(DATA_URL, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => { if (!data) throw new Error('No data file found'); startApp(data); })
     .catch(err => {
