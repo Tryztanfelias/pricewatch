@@ -1,5 +1,5 @@
 /**
- * Butuan Price Watch - Price and Supply Monitoring website
+ * ADN Price Watch - Price and Supply Monitoring website
  * DTI Agusan del Norte, Consumer Protection Division
  *
  * The site shows the NEWEST data file in the "ADN Price Watch Data" Google Drive folder.
@@ -27,7 +27,7 @@ function doGet(e) {
   const t = HtmlService.createTemplateFromFile('Index');
   t.data = getLatestData_();
   const out = t.evaluate()
-    .setTitle('Butuan Price Watch')
+    .setTitle('ADN Price Watch')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   // Lets phones open the home-screen shortcut full screen, like an app.
