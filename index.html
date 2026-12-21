@@ -472,6 +472,9 @@ footer .ci svg circle[fill="#0b2a6f"]{fill:#2b5fd9}
 footer .clist{gap:12px}
 footer .ci.fb svg{display:block}
 footer .clist li{font-size:15px;font-weight:700;gap:14px}
+/* let long contact text (the email address) wrap on narrow phones instead of widening the page */
+footer .fcol,footer .clist li,footer .clist li>*{min-width:0}
+footer .clist a{overflow-wrap:anywhere}
 footer .svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 footer .svc a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);padding:12px}
 footer .svc a:hover,footer .svc a:focus-visible{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
